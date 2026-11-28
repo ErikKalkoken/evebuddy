@@ -38,7 +38,7 @@ We provide two variants for installing on Linux desktop:
 ### Tarball
 
 1. Download the tar file.
-1. Decompress the tar file, for example with: `tar xf evebuddy-0.33.0-linux-amd64.tar.xz`
+1. Decompress the tar file, for example with: `tar xf evebuddy-*-linux-amd64.tar.xz`
 1. Change into the extracted folder: `cd evebuddy`
 1. Run `make user-install` to install the app for the current user or run `sudo make install` to install the app on the system.
 
@@ -104,23 +104,47 @@ The app will inform you when a new version is available. To update, [download](d
 
 ## Uninstalling
 
-### Windows, Linux and macOS
+The desktop versions have a special mode for removing user data like characters, settings and log files. It asks for confirmation before deleting anything. Run it first, then remove the app itself.
 
-The desktop versions have a special mode for removing user data. First, run the app with the following option:
+### Windows
 
-```sh
-./evebuddy --delete-data
-```
+1. Open PowerShell in the folder with the app and run:
 
-This will ask for confirmation and then delete your user data like characters, log files, etc. from your computer.
+   ```powershell
+   & ".\EVE Buddy.exe" --delete-data
+   ```
 
-Then delete the executable itself:
+1. Delete the .exe file.
 
-```sh
-rm evebuddy
-```
+### macOS
 
-If you installed the tarball, run either `make user-uninstall` or `sudo make uninstall` instead, depending on how you installed it.
+1. Open a terminal in the folder with the app and run:
+
+   ```sh
+   "EVE Buddy.app/Contents/MacOS/evebuddy" --delete-data
+   ```
+
+1. Move `EVE Buddy.app` to the trash.
+
+### Linux tarball
+
+1. Run:
+
+   ```sh
+   evebuddy --delete-data
+   ```
+
+1. In the extracted `evebuddy` folder, run `make user-uninstall` or `sudo make uninstall`, depending on how you installed the app. If you no longer have the folder, decompress the tar file again.
+
+### Linux AppImage
+
+1. Open a terminal in the folder with the AppImage file and run:
+
+   ```sh
+   ./EVE_Buddy-*-x86_64.AppImage --delete-data
+   ```
+
+1. Delete the AppImage file.
 
 ### Android
 
