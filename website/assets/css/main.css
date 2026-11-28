@@ -223,6 +223,20 @@ section.alt { background: var(--surface-2); }
 .prose th, .prose td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
 .prose th { background: var(--surface); color: var(--fg); }
 .prose img { border-radius: 12px; border: 1px solid var(--border); margin: 12px 0; }
+
+/* Platform tabs (install page). Without JS the bar stays hidden and all panels show. */
+.tab-bar { display: flex; gap: 4px; margin-bottom: 28px; box-shadow: inset 0 -1px var(--border); overflow-x: auto; scroll-margin-top: 80px; }
+.tab-bar button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--muted); font: inherit; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.tab-bar button svg { width: 18px; height: 18px; flex: none; }
+.tab-bar button:hover { color: var(--fg); }
+.tab-bar button[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--primary); }
+.tab-bar button:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 6px 6px 0 0; }
+.tab-bar[hidden], .tab-panel[hidden] { display: none; }
+@media (max-width: 520px) {
+  .tab-bar { gap: 0; }
+  .tab-bar button { padding: 10px; }
+  .tab-bar button svg { display: none; }
+}
 .prose .screens { display: flex; flex-wrap: wrap; gap: 16px; }
 .prose .screens img { max-width: 240px; }
 .prose .half img { max-width: 50%; } /* tall window screenshots */

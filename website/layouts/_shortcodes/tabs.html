@@ -1,0 +1,10 @@
+{{- /* Tab bar for the nested tab shortcodes. It stays hidden without JS, so all panels show. */ -}}
+{{- $panels := .Inner -}}
+<div class="tabs">
+<div class="tab-bar" role="tablist" aria-label="{{ .Get "label" }}" hidden>
+{{- range .Store.Get "tabs" }}
+<button type="button" role="tab" id="tab-{{ .id }}" aria-controls="{{ .id }}" aria-selected="false" tabindex="-1">{{ partial "icon.html" .icon }}{{ .title }}</button>
+{{- end }}
+</div>
+{{ $panels }}
+</div>

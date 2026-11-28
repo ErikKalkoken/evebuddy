@@ -1,0 +1,6 @@
+{{- /* One panel of a tabs shortcode. The content is Markdown. */ -}}
+{{- $id := .Get "id" -}}
+{{- .Parent.Store.Add "tabs" (slice (dict "id" $id "title" (.Get "title") "icon" (.Get "icon"))) -}}
+<div class="tab-panel" role="tabpanel" id="{{ $id }}" aria-labelledby="tab-{{ $id }}">
+{{ .InnerDeindent | .Page.RenderString (dict "display" "block") }}
+</div>
