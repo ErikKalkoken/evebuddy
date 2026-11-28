@@ -15,7 +15,7 @@ EVE Buddy is designed to protect your data and tokens and has implemented the fo
 1. All data and tokens retrieved from CCP's servers are stored on your local computer only. Your data is therefore safe as long as you prevent any unauthorized access to the data on your computer.
 1. EVE Buddy does not log any tokens (they are replaced with the text `REDACTED`). It is therefore safe to share your logs with maintainers for troubleshooting.
 1. EVE Buddy is fully compliant with the requirements for [OAuth 2.0 for Mobile or Desktop Applications](https://docs.esi.evetech.net/docs/sso/native_sso_flow.html) from CCP.
-1. In case you need to switch computers you can remove your data with the [delete option](install/).
+1. In case you need to switch computers you can remove your data with the delete option (see *Uninstall* for your platform on the [install page](install/)).
 
 ### When I add a character the app redirects to localhost. Shouldn't it redirect to a CCP server?
 

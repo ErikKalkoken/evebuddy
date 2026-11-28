@@ -106,7 +106,7 @@ The [AppImage](https://appimage.org/) format can be used without installation an
    For `sudo make install`:
 
    ```sh
-   /usr/local/bin/evebuddy --delete-data
+   evebuddy --delete-data
    ```
 
    This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.

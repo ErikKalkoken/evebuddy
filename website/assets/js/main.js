@@ -114,7 +114,10 @@ if (tabBar) {
   };
   // Opens the tab containing the hash target and scrolls to it. Returns false when no tab has it.
   const openHash = () => {
-    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let el = null;
+    try {
+      el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {} // malformed % sequence: treat as no target
     const i = el ? panels.findIndex((p) => p.contains(el)) : -1;
     if (i < 0) return false;
     select(i);
