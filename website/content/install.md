@@ -104,7 +104,7 @@ The app will inform you when a new version is available. To update, [download](d
 
 ## Uninstalling
 
-The desktop versions have a special mode for removing user data like characters, settings and log files. It asks for confirmation before deleting anything. Run it first, then remove the app itself.
+The desktop versions have a special mode for removing user data like characters, settings and log files. It asks for confirmation before deleting anything. Close EVE Buddy first, then run this mode and remove the app itself.
 
 ### Windows
 
