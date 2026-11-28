@@ -7,16 +7,22 @@ if (menuToggle) {
   });
 }
 
-// Returns the os key used in data/platforms.yaml, or "" when unknown.
-function detectOS() {
+// Returns windows, macos, linux or android, or "" when unknown.
+function detectPlatform() {
   const ua = navigator.userAgent;
   const p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
   if (/android/i.test(ua)) return "android"; // before linux: Android UAs contain "Linux"
   if (/iphone|ipad|ipod/i.test(ua)) return "";
   if (/win/i.test(p) || /windows/i.test(ua)) return "windows";
-  if (/mac/i.test(p) || /mac os x/i.test(ua)) return ""; // Apple Silicon, Intel and iPads look alike, so no pick
+  if (/mac/i.test(p) || /mac os x/i.test(ua)) return "macos";
   if (/linux|x11/i.test(p) || /linux/i.test(ua)) return "linux";
   return "";
+}
+
+// Returns the os key used in data/platforms.yaml, or "" when unknown.
+function detectOS() {
+  const p = detectPlatform();
+  return p === "macos" ? "" : p; // Apple Silicon, Intel and iPads look alike, so no pick
 }
 
 const os = detectOS();
@@ -88,4 +94,44 @@ if (grid && os) {
     card.classList.add("recommended");
     card.querySelector(".btn").classList.add("btn-primary");
   }
+}
+
+// Install page: platform tabs. The URL hash picks the tab, otherwise the detected platform.
+const tabBar = document.querySelector(".tab-bar");
+if (tabBar) {
+  const tabs = [...tabBar.querySelectorAll("[role=tab]")];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  const select = (i) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", i === j);
+      t.tabIndex = i === j ? 0 : -1;
+      panels[j].hidden = i !== j;
+    });
+  };
+  const selectAndLink = (i) => {
+    select(i);
+    history.replaceState(null, "", "#" + panels[i].id); // replaceState doesn't scroll
+  };
+  // Opens the tab containing the hash target and scrolls to it. Returns false when no tab has it.
+  const openHash = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const i = el ? panels.findIndex((p) => p.contains(el)) : -1;
+    if (i < 0) return false;
+    select(i);
+    (el === panels[i] ? tabBar : el).scrollIntoView();
+    return true;
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => selectAndLink(i));
+    t.addEventListener("keydown", (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      const n = (i + step + tabs.length) % tabs.length;
+      selectAndLink(n);
+      tabs[n].focus();
+    });
+  });
+  tabBar.hidden = false;
+  if (!openHash()) select(Math.max(panels.findIndex((p) => p.id === detectPlatform()), 0));
+  window.addEventListener("hashchange", openHash);
 }

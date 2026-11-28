@@ -12,13 +12,13 @@
   title: Linux (AppImage)
   meta: x86_64 · runs without installing
   suffix: -x86_64.AppImage
-  install: install/#appimage
+  install: install/#install-on-linux-appimage
 - id: tarball
   os: linux
   title: Linux (tarball)
   meta: amd64 · tar.xz · desktop integration
   suffix: -linux-amd64.tar.xz
-  install: install/#tarball
+  install: install/#install-on-linux-tarball
 - id: mac-arm
   os: mac
   title: macOS (Apple Silicon)
