@@ -42,7 +42,7 @@ Both variants set up the app for the current user on first start by creating fol
 ### Tarball
 
 1. [Download](download/) the tar file.
-1. Decompress the tar file, for example with: `tar xf evebuddy-*-linux-amd64.tar.xz`
+1. Decompress the tar file, for example with: `tar xf evebuddy-<version>-linux-amd64.tar.xz`
 1. Change into the extracted folder: `cd evebuddy`
 1. Run `make user-install` to install the app for the current user or run `sudo make install` to install the app on the system.
 
@@ -108,7 +108,7 @@ The app will inform you when a new version is available. To update, [download](d
 
 ## Uninstalling
 
-### Windows
+### Uninstall on Windows
 
 1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
 1. Open PowerShell in the folder with the app and run:
@@ -121,9 +121,9 @@ The app will inform you when a new version is available. To update, [download](d
 
 1. Delete the .exe file.
 
-### macOS
+### Uninstall on macOS
 
-1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
+1. Close EVE Buddy. If it runs in the menu bar, quit it from the menu bar icon.
 1. Open a terminal in the folder with the app and run:
 
    ```sh
@@ -134,32 +134,38 @@ The app will inform you when a new version is available. To update, [download](d
 
 1. Move `EVE Buddy.app` to the trash.
 
-### Linux tarball
+### Uninstall on Linux (tarball)
 
 1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
-1. Run:
+1. Run the command for how you installed the app. For `make user-install`:
 
    ```sh
-   evebuddy --delete-data
+   ~/.local/bin/evebuddy --delete-data
+   ```
+
+   For `sudo make install`:
+
+   ```sh
+   /usr/local/bin/evebuddy --delete-data
    ```
 
    This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
 
 1. In the extracted `evebuddy` folder, run `make user-uninstall` or `sudo make uninstall`, depending on how you installed the app. If you no longer have the folder, decompress the tar file again.
 
-### Linux AppImage
+### Uninstall on Linux (AppImage)
 
 1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
-1. Open a terminal in the folder with the AppImage file and run:
+1. Open a terminal in the folder with the AppImage file and run it with the following option. Replace `<version>` with the version in your file name:
 
    ```sh
-   ./EVE_Buddy-*-x86_64.AppImage --delete-data
+   ./EVE_Buddy-<version>-x86_64.AppImage --delete-data
    ```
 
    This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
 
 1. Delete the AppImage file.
 
-### Android
+### Uninstall on Android
 
 On Android you can uninstall the app via the system's Settings app. This will also remove all data.
