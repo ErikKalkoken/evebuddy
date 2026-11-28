@@ -29,9 +29,9 @@ hero:
       - label: November 2024
         url: https://www.eveonline.com/news/view/community-beat-for-22-november
   quote:
-    text: 10/10, you have a fantastic app
-    name: chrilion
-    url: https://github.com/ErikKalkoken/evebuddy/issues/234#issuecomment-3214686927
+    text: It quickly became an everyday app, I don't wanna play without it.
+    name: thegilm
+    url: https://github.com/ErikKalkoken/evebuddy/issues/393#issuecomment-7162623673
     source: GitHub
 
 highlights:
@@ -110,9 +110,9 @@ cards:
 testimonials:
   title: What players say
   items:
-    - text: It quickly became an everyday app, I don't wanna play without it.
-      name: thegilm
-      url: https://github.com/ErikKalkoken/evebuddy/issues/393#issuecomment-7162623673
+    - text: 10/10, you have a fantastic app
+      name: chrilion
+      url: https://github.com/ErikKalkoken/evebuddy/issues/234#issuecomment-3214686927
       source: GitHub
     - text: I love it, I've found things I didn't even realize I had.
       name: dreadedluciferian
