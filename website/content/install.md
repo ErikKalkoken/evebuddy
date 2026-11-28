@@ -5,21 +5,23 @@ description: Installation, update and uninstall guides for EVE Buddy.
 toc: true
 ---
 
-To install EVE Buddy, [download](download/) the latest release for your platform. The app ships as a single executable file that can be run directly. When you run the app for the first time it will automatically install itself for the current user (i.e. by creating folders in the home folder of the current user).
-
 ## Windows
 
-1. Download the Windows zip file.
+1. [Download](download/) the Windows zip file.
 1. Unzip the file into a directory of your choice and run the .exe file to start the app.
+
+The app is a single executable file and runs without installation. When you start it for the first time, it sets itself up for the current user by creating folders in your home folder.
 
 > [!TIP]
 > Windows Defender (and similar programs) may incorrectly report EVE Buddy as containing a trojan. This is usually a false positive caused by a [known issue](https://github.com/microsoft/go/issues/1255) with programs made with the Go programming language. Each EVE Buddy release is built from scratch on a fresh Windows container provided by GitHub, so it is highly unlikely to be infected. If this happens to you, please exclude EVE Buddy's executable from Windows Defender (and similar programs) to proceed.
 
 ## macOS
 
-1. Download the macOS zip file for your Mac (Apple Silicon or Intel).
+1. [Download](download/) the macOS zip file for your Mac (Apple Silicon or Intel).
 1. Unzip the file into a directory of your choice.
 1. Run the .app file to start the app.
+
+The app runs without installation. When you start it for the first time, it sets itself up for the current user by creating folders in your home folder.
 
 > [!TIP]
 > macOS may incorrectly report EVE Buddy as "damaged", because it is not signed with an Apple certificate. You can remove this error by opening a terminal and running the following command. For more information please see [Fyne Troubleshooting](https://docs.fyne.io/faq/troubleshoot#distribution):
@@ -35,9 +37,11 @@ We provide two variants for installing on Linux desktop:
 - **Tarball**: Requires installation, but also integrates the app into your desktop environment. The tarball also has wider compatibility among different Linux versions.
 - **AppImage**: Run the app directly from the executable without requiring installation or root access.
 
+Both variants set up the app for the current user on first start by creating folders in your home folder.
+
 ### Tarball
 
-1. Download the tar file.
+1. [Download](download/) the tar file.
 1. Decompress the tar file, for example with: `tar xf evebuddy-*-linux-amd64.tar.xz`
 1. Change into the extracted folder: `cd evebuddy`
 1. Run `make user-install` to install the app for the current user or run `sudo make install` to install the app on the system.
@@ -48,7 +52,7 @@ You should now have a shortcut in your desktop environment's launcher for starti
 
 The [AppImage](https://appimage.org/) format can be used without installation and runs on many different Linux distributions.
 
-1. Download the AppImage file.
+1. [Download](download/) the AppImage file.
 1. Make the AppImage file executable.
 1. Execute the AppImage file to start the app.
 
@@ -104,45 +108,55 @@ The app will inform you when a new version is available. To update, [download](d
 
 ## Uninstalling
 
-The desktop versions have a special mode for removing user data like characters, settings and log files. It asks for confirmation before deleting anything. Close EVE Buddy first, then run this mode and remove the app itself.
-
 ### Windows
 
+1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
 1. Open PowerShell in the folder with the app and run:
 
    ```powershell
    & ".\EVE Buddy.exe" --delete-data
    ```
 
+   This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
+
 1. Delete the .exe file.
 
 ### macOS
 
+1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
 1. Open a terminal in the folder with the app and run:
 
    ```sh
    "EVE Buddy.app/Contents/MacOS/evebuddy" --delete-data
    ```
 
+   This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
+
 1. Move `EVE Buddy.app` to the trash.
 
 ### Linux tarball
 
+1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
 1. Run:
 
    ```sh
    evebuddy --delete-data
    ```
 
+   This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
+
 1. In the extracted `evebuddy` folder, run `make user-uninstall` or `sudo make uninstall`, depending on how you installed the app. If you no longer have the folder, decompress the tar file again.
 
 ### Linux AppImage
 
+1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
 1. Open a terminal in the folder with the AppImage file and run:
 
    ```sh
    ./EVE_Buddy-*-x86_64.AppImage --delete-data
    ```
+
+   This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
 
 1. Delete the AppImage file.
 
