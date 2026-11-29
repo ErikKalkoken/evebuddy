@@ -95,7 +95,7 @@ cards:
     - icon: mail
       title: Mail client
       link: features/#character-mail
-      text: Full mail client for all your characters.
+      text: Full mail client for all your characters – receive, send, delete and search.
     - icon: refresh
       title: Automatic updates
       link: features/#automatic-updates

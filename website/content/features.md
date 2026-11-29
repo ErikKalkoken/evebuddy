@@ -158,9 +158,18 @@ Monitor the training status of all characters. Can be searched and filtered. Tra
 
 ### Skill Sets
 
-Check which characters meet the requirements of your own skill sets, e.g. for flying a specific ship. Create skill sets by searching for skills or by pasting a skill list. Can be filtered.
+Check which characters meet the requirements of skill sets. Can be filtered.
+
+Skill sets are defined by a list of required skills, e.g. for flying a specific ship.
 
 ![Skill sets](images/home-skills-sets.webp)
+
+Create or edit a skill set manually or by searching for skills.
+
+Or paste a skill plan into the skills field. Skill plans can be exported directly from the game.
+
+![Skill set edit](images/skill-set-create.webp)
+{.half}
 
 Open a skill set for a character to see which skills are required and which are missing.
 
@@ -225,7 +234,7 @@ See the character's attributes: Charisma, Intelligence, Memory, Perception and W
 
 ### Assets
 
-Browse the character's assets by location. Can be searched and filtered. Open an asset to see its details.
+Browse the character's assets by location. Locations be searched and filtered. Open an asset to see its details.
 
 ![Character assets](images/character-assets.webp)
 
@@ -243,13 +252,19 @@ Browse the character's communications. Can be searched and filtered.
 
 ### Mail {#character-mail}
 
-Read mails in a classic 3-pane layout with navigation, message and reading panes. Can be searched and filtered.
+Receive EVE mails and read them in a classic 3-pane layout with navigation, message and reading panes. Messages can be searched, filtered and deleted.
 
 ![Reading a mail](images/character-mail-read.webp)
 
-Send mails. Recipient names can be searched online.
+Write and send mails in a new window.
 
 ![Writing a mail](images/character-mail-send.webp)
+{.half}
+
+Search for recipient names online.
+
+![Search recipients](images/mail-recipient-search.webp)
+{.half}
 
 ### Skill Catalogue
 
@@ -315,7 +330,7 @@ See the current corporation members. Can be searched.
 
 ### Asset Browser
 
-Browse the corporation's assets by location. Can be searched and filtered. Open an asset to see its details.
+Browse the corporation's assets by location. Locations can be searched and filtered. Open an asset to see its details.
 
 ![Browse corporation assets](images/corporation-assets-browse.webp)
 
@@ -380,7 +395,9 @@ Add characters by logging in with your EVE account (EVE SSO), and remove charact
 
 ### Tags
 
-Create your own tags and add characters to them, e.g. to group omega and alpha clones. Most consolidated views can be filtered by tag. Tags can be exported to and imported from a file for synchronization across multiple instances of EVE Buddy (e.g. desktop and mobile).
+Create your own tags and add characters to them, e.g. to group omega and alpha clones. Most consolidated views can be filtered by tag.
+
+Tags can be exported to and imported from a file for synchronization across multiple instances of EVE Buddy (e.g. desktop and mobile).
 
 ![Manage tags](images/admin-tags.webp)
 {.half}

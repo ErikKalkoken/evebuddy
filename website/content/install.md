@@ -84,7 +84,7 @@ You should now have a shortcut in your desktop environment's launcher for starti
 
 ## Install on Linux (AppImage)
 
-Here is how to install EVE Buddy on Linux as AppImage:
+Here is how to run EVE Buddy on Linux as AppImage:
 
 1. Open the [download](download/) page in your browser.
 1. Download the AppImage file (e.g. `EVE_Buddy-<version>-x86_64.AppImage`).
