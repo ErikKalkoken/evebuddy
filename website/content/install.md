@@ -10,10 +10,12 @@ description: Installation, update and uninstall guides for EVE Buddy.
 
 ## Install on Windows
 
-1. [Download](download/) the Windows zip file.
-1. Unzip the file into a directory of your choice and run the .exe file to start the app.
+Here is how to install EVE Buddy on Windows:
 
-The app is a single executable file and runs without installation. When you start it for the first time, it sets itself up for the current user by creating folders in your home folder.
+1. Open the [download](download/) page in your browser.
+1. Download the zip file for Windows (e.g. `evebuddy-<version>-windows-x64.zip`).
+1. Unzip the .exe file into a directory of your choice.
+1. Run the .exe file to start the app.
 
 > [!TIP]
 > Windows Defender (and similar programs) may incorrectly report EVE Buddy as containing a trojan. This is usually a false positive caused by a [known issue](https://github.com/microsoft/go/issues/1255) with programs made with the Go programming language. Each EVE Buddy release is built from scratch on a fresh Windows container provided by GitHub, so it is highly unlikely to be infected. If this happens to you, please exclude EVE Buddy's executable from Windows Defender (and similar programs) to proceed.
@@ -21,7 +23,7 @@ The app is a single executable file and runs without installation. When you star
 ## Uninstall on Windows
 
 1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
-1. Open PowerShell in the folder with the app and run:
+1. Open PowerShell in the directory with the app and run:
 
    ```powershell
    & ".\EVE Buddy.exe" --delete-data
@@ -37,11 +39,12 @@ The app is a single executable file and runs without installation. When you star
 
 ## Install on macOS
 
-1. [Download](download/) the macOS zip file for your Mac (Apple Silicon or Intel).
+Here is how to install EVE Buddy on macOS:
+
+1. Open the [download](download/) page in your browser.
+1. Download the zip file for your Mac: `evebuddy-<version>-darwin-arm64.zip` for Apple Silicon or `evebuddy-<version>-darwin-intel64.zip` for Intel.
 1. Unzip the file into a directory of your choice.
 1. Run the .app file to start the app.
-
-The app runs without installation. When you start it for the first time, it sets itself up for the current user by creating folders in your home folder.
 
 > [!TIP]
 > macOS may incorrectly report EVE Buddy as "damaged", because it is not signed with an Apple certificate. You can remove this error by opening a terminal and running the following command. For more information please see [Fyne Troubleshooting](https://docs.fyne.io/faq/troubleshoot#distribution):
@@ -53,7 +56,7 @@ The app runs without installation. When you start it for the first time, it sets
 ## Uninstall on macOS
 
 1. Close EVE Buddy. If it runs in the menu bar, quit it from the menu bar icon.
-1. Open a terminal in the folder with the app and run:
+1. Open a terminal in the directory with the app and run:
 
    ```sh
    "EVE Buddy.app/Contents/MacOS/evebuddy" --delete-data
@@ -67,29 +70,26 @@ The app runs without installation. When you start it for the first time, it sets
 
 {{< tab id="linux" title="Linux" icon="linux" >}}
 
-We provide two variants for installing on Linux desktop:
-
-- **Tarball**: Requires installation, but also integrates the app into your desktop environment. The tarball also has wider compatibility among different Linux versions.
-- **AppImage**: Run the app directly from the executable without requiring installation or root access.
-
-Both variants set up the app for the current user on first start by creating folders in your home folder.
-
 ## Install on Linux (tarball)
 
-1. [Download](download/) the tar file.
-1. Decompress the tar file, for example with: `tar xf evebuddy-<version>-linux-amd64.tar.xz`
-1. Change into the extracted folder: `cd evebuddy`
+Here is how to install EVE Buddy on Linux from a tarball:
+
+1. Open the [download](download/) page in your browser.
+1. Download the tar file (e.g. `evebuddy-<version>-linux-amd64.tar.xz`).
+1. Decompress the tar file, for example with: `tar xf <file>`
+1. Change into the extracted directory: `cd evebuddy`
 1. Run `make user-install` to install the app for the current user or run `sudo make install` to install the app on the system.
 
 You should now have a shortcut in your desktop environment's launcher for starting the app.
 
 ## Install on Linux (AppImage)
 
-The [AppImage](https://appimage.org/) format can be used without installation and runs on many different Linux distributions.
+Here is how to install EVE Buddy on Linux as AppImage:
 
-1. [Download](download/) the AppImage file.
+1. Open the [download](download/) page in your browser.
+1. Download the AppImage file (e.g. `EVE_Buddy-<version>-x86_64.AppImage`).
 1. Make the AppImage file executable.
-1. Execute the AppImage file to start the app.
+1. Run the AppImage file to start the app.
 
 > [!TIP]
 > Should you get the error `AppImages require FUSE to run.`, you need to install FUSE on your system first. This library is required by all AppImages. Please see [this page](https://docs.appimage.org/user-guide/troubleshooting/fuse.html#the-appimage-tells-me-it-needs-fuse-to-run) for details.
@@ -111,12 +111,12 @@ The [AppImage](https://appimage.org/) format can be used without installation an
 
    This deletes your user data like characters, settings and log files. It asks for confirmation before deleting anything.
 
-1. In the extracted `evebuddy` folder, run `make user-uninstall` or `sudo make uninstall`, depending on how you installed the app. If you no longer have the folder, decompress the tar file again.
+1. In the extracted `evebuddy` directory, run `make user-uninstall` or `sudo make uninstall`, depending on how you installed the app. If you no longer have the directory, decompress the tar file again.
 
 ## Uninstall on Linux (AppImage)
 
 1. Close EVE Buddy. If it runs in the system tray, quit it from the tray menu.
-1. Open a terminal in the folder with the AppImage file and run it with the following option. Replace `<version>` with the version in your file name:
+1. Open a terminal in the directory with the AppImage file and run it with the following option. Replace `<version>` with the version in your file name:
 
    ```sh
    ./EVE_Buddy-<version>-x86_64.AppImage --delete-data
@@ -132,18 +132,18 @@ The [AppImage](https://appimage.org/) format can be used without installation an
 
 ## Install on Android
 
-> [!NOTE]
-> The app can currently only be installed from our website or GitHub and is not available in any of the Android app stores.
-
 > [!IMPORTANT]
 > EVE Buddy needs unrestricted background usage in order to function properly. Otherwise Android automatically suspends apps when you switch to another app. Then you can no longer add new characters, because this requires you to switch to your browser app while EVE Buddy keeps running. EVE Buddy also needs to keep running in order to pick up events for notifications.
 >
 > Please also make sure you do not have power saving mode enabled (e.g. on Samsung Galaxy), which would also restrict background app usage.
 
+> [!NOTE]
+> The app can currently only be installed from our website or GitHub and is not available in any of the Android app stores.
+
 Here is how to install EVE Buddy on your Android phone:
 
 1. Make sure you have enabled in settings that you can install apps from your web browser (for detailed instructions please see [How to install Unknown Sources applications in Android](https://www.appaloosa.io/blog/guides/how-to-install-apps-from-unknown-sources-in-android)).
-1. Open the [download page](download/) in your mobile browser.
+1. Open the [download](download/) page in your mobile browser.
 1. Download the Android APK file (this can take a minute).
 1. When prompted, choose to install the file / open the file with the default installer.
 1. In case you get a security warning from Google Play Protect:
@@ -183,4 +183,6 @@ On Android you can uninstall the app via the system's Settings app. This will al
 
 ## Updating
 
-The app will inform you when a new version is available. To update, [download](download/) and install the newest version for your platform.
+The app will inform you when a new version is available.
+
+To update, follow the install instructions above again for the newest version.
