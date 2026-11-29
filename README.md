@@ -27,7 +27,7 @@ A multi-platform companion app for [EVE Online](https://www.eveonline.com/) play
 - **Notifications**: Get notified about structure attacks, new mail, empty training queues and more
 - **New Eden search**: Search live on the game server for characters, corporations, systems, types and more
 - **Information windows**: Details for most objects on screen, just like the in-game information windows
-- **Mail client**: Full mail client for all your characters
+- **Mail client**: Full mail client for all your characters – receive, send, delete and search
 - **Automatic updates**: Data for all your characters and corporations is updated automatically in the background
 - **Run in background**: Keeps running and notifying you while you do something else, like playing EVE. Desktop only
 
