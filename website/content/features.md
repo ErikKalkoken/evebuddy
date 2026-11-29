@@ -234,7 +234,7 @@ See the character's attributes: Charisma, Intelligence, Memory, Perception and W
 
 ### Assets
 
-Browse the character's assets by location. Locations be searched and filtered. Open an asset to see its details.
+Browse the character's assets by location. Locations can be searched and filtered. Open an asset to see its details.
 
 ![Character assets](images/character-assets.webp)
 
