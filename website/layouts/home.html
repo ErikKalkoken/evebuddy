@@ -60,7 +60,7 @@
           {{- end }}
         </ul>
         {{- with .link }}
-        <p><a href="{{ . | relURL }}">Learn more →</a></p>
+        <p><a href="{{ . | relURL }}">Learn more</a></p>
         {{- end }}
       </div>
     </div>
@@ -77,17 +77,17 @@
     </div>
     <div class="grid">
       {{- range .items }}
-      {{- /* Cards with a link are clickable as a whole. */}}
-      {{- $open := `<div class="card">` }}{{ $close := `</div>` }}
-      {{- with .link }}{{ $open = printf `<a class="card card-link" href="%s">` (. | relURL) }}{{ $close = `</a>` }}{{ end }}
-      {{ $open | safeHTML }}
+      <div class="card">
         <div class="ico">{{ partial "icon.html" .icon }}</div>
-        <h3>{{ .title }}{{ with .link }} →{{ end }}</h3>
+        <h3>{{ .title }}</h3>
         <p>{{ .text }}</p>
-      {{ $close | safeHTML }}
+        {{- with .link }}
+        <p class="card-more"><a href="{{ . | relURL }}">Learn more</a></p>
+        {{- end }}
+      </div>
       {{- end }}
     </div>
-    <div class="center more"><a class="btn" href="{{ "features/" | relURL }}">See all features →</a></div>
+    <div class="center more"><a class="btn" href="{{ "features/" | relURL }}">See all features</a></div>
   </div>
 </section>
 {{- end }}
