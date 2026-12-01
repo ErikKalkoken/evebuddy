@@ -58,7 +58,7 @@ type MobileUI struct {
 
 	characterMailReadingPage *xwidget.AppBar
 	unifiedMailReadingPage   *xwidget.AppBar
-	homeUpdateStatusItem     *StatusBarItem
+	homeUpdateStatusItem     *xwidget.TappableIconLabel
 
 	homeCharactersItem     *xwidget.NavListItem
 	homeColoniesItem       *xwidget.NavListItem
@@ -1094,7 +1094,7 @@ func (u *MobileUI) makeHomeNav() {
 		u.homeStructuresItem,
 		u.homeWealthItem,
 	)
-	u.homeUpdateStatusItem = NewStatusBarItem(theme.NewThemedResource(icons.UpdateSvg), "?", func() {
+	u.homeUpdateStatusItem = xwidget.NewTappableIconLabel(theme.NewThemedResource(icons.UpdateSvg), "?", func() {
 		updatestatus.Show(u)
 	})
 	u.homeNav = xwidget.NewNavigator(xwidget.NewAppBar("Home", homeList, u.homeUpdateStatusItem))

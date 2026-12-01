@@ -134,7 +134,7 @@ func TestStatusBar_Start(t *testing.T) {
 		// when
 		sb.start(ctx)
 		// then
-		xassert.Equal(t, "2", sb.characterCount.label.Text)
+		xassert.Equal(t, "2", sb.characterCount.Text)
 	})
 	t.Run("should update character count when a character was added", func(t *testing.T) {
 		// given
@@ -148,7 +148,7 @@ func TestStatusBar_Start(t *testing.T) {
 		// when
 		du.Signals().CharacterAdded.Emit(ctx, c)
 		// then
-		xassert.Equal(t, "1", sb.characterCount.label.Text)
+		xassert.Equal(t, "1", sb.characterCount.Text)
 	})
 	t.Run("should update character count when a character was removed", func(t *testing.T) {
 		// given
@@ -166,7 +166,7 @@ func TestStatusBar_Start(t *testing.T) {
 		// when
 		du.Signals().CharacterRemoved.Emit(ctx, &app.EntityShort{ID: c.ID})
 		// then
-		xassert.Equal(t, "0", sb.characterCount.label.Text)
+		xassert.Equal(t, "0", sb.characterCount.Text)
 	})
 	t.Run("should show update indicator until all updates have stopped", func(t *testing.T) {
 		// given
@@ -219,8 +219,8 @@ func TestStatusBar_Start(t *testing.T) {
 			Section:     app.SectionCharacterSkills,
 		})
 		// then
-		xassert.Equal(t, "1 ERRORS", sb.updateStatus.label.Text)
-		xassert.Equal(t, widget.DangerImportance, sb.updateStatus.label.Importance)
+		xassert.Equal(t, "1 ERRORS", sb.updateStatus.Text)
+		xassert.Equal(t, widget.DangerImportance, sb.updateStatus.Importance)
 	})
 	t.Run("should show offline status in offline mode", func(t *testing.T) {
 		// given
@@ -233,7 +233,7 @@ func TestStatusBar_Start(t *testing.T) {
 		// when
 		sb.start(ctx)
 		// then
-		xassert.Equal(t, "OFFLINE", sb.eveStatus.label.Text)
+		xassert.Equal(t, "OFFLINE", sb.eveStatus.Text)
 		xassert.Equal(t, "Offline mode", sb.eveStatusError)
 	})
 }
@@ -271,8 +271,8 @@ func TestStatusBar_UpdateUpdateStatus(t *testing.T) {
 		// when
 		sb.updateUpdateStatus(ctx)
 		// then
-		xassert.Equal(t, "1 ERRORS", sb.updateStatus.label.Text)
-		xassert.Equal(t, widget.DangerImportance, sb.updateStatus.label.Importance)
+		xassert.Equal(t, "1 ERRORS", sb.updateStatus.Text)
+		xassert.Equal(t, widget.DangerImportance, sb.updateStatus.Importance)
 	})
 	t.Run("should show OFF when updates are disabled", func(t *testing.T) {
 		// given
@@ -284,8 +284,8 @@ func TestStatusBar_UpdateUpdateStatus(t *testing.T) {
 		// when
 		sb.updateUpdateStatus(ctx)
 		// then
-		xassert.Equal(t, "OFF", sb.updateStatus.label.Text)
-		xassert.Equal(t, widget.MediumImportance, sb.updateStatus.label.Importance)
+		xassert.Equal(t, "OFF", sb.updateStatus.Text)
+		xassert.Equal(t, widget.MediumImportance, sb.updateStatus.Importance)
 	})
 	t.Run("should show OFF during daily downtime", func(t *testing.T) {
 		// given
@@ -296,7 +296,7 @@ func TestStatusBar_UpdateUpdateStatus(t *testing.T) {
 		// when
 		sb.updateUpdateStatus(ctx)
 		// then
-		xassert.Equal(t, "OFF", sb.updateStatus.label.Text)
+		xassert.Equal(t, "OFF", sb.updateStatus.Text)
 	})
 }
 
@@ -311,7 +311,7 @@ func TestStatusBar_MissingScope(t *testing.T) {
 		// when
 		du.onUpdateMissingScope(2)
 		// then
-		icon := sb.characterCount.trailing.(*ttwidget.Icon)
+		icon := sb.characterCount.Trailing.(*ttwidget.Icon)
 		assert.True(t, icon.Visible())
 		xassert.Equal(t, "2 character(s) missing scope", icon.ToolTip())
 	})
@@ -323,7 +323,7 @@ func TestStatusBar_MissingScope(t *testing.T) {
 		// when
 		du.onUpdateMissingScope(0)
 		// then
-		icon := sb.characterCount.trailing.(*ttwidget.Icon)
+		icon := sb.characterCount.Trailing.(*ttwidget.Icon)
 		assert.False(t, icon.Visible())
 	})
 }
@@ -350,8 +350,8 @@ func TestStatusBar_SetEveStatus(t *testing.T) {
 			// when
 			sb.setEveStatus(tc.status, "title", "message")
 			// then
-			xassert.Equal(t, tc.want, sb.eveStatus.leadingIcon.Resource)
-			xassert.Equal(t, "title", sb.eveStatus.label.Text)
+			xassert.Equal(t, tc.want, sb.eveStatus.Leading)
+			xassert.Equal(t, "title", sb.eveStatus.Text)
 			xassert.Equal(t, "message", sb.eveStatusError)
 		})
 	}
