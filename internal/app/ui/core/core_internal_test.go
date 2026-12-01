@@ -484,15 +484,6 @@ func TestShakedown(t *testing.T) {
 			}
 		}
 	})
-	t.Run("can render nav selector", func(t *testing.T) {
-		test.NewTempApp(t)
-		ns := newNavSelector()
-		ns.SetTitle("Bruce Wayne")
-		ns.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
-		w := test.NewWindow(ns)
-		defer w.Close()
-		w.Resize(fyne.NewSize(300, 50))
-	})
 }
 
 func TestBaseUI_ErrorDisplay(t *testing.T) {

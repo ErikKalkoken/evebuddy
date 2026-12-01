@@ -47,7 +47,7 @@ type DesktopUI struct {
 	characterMailItem           *xwidget.NavDrawerItem
 	characterNav                *xwidget.NavDrawer
 	characterRailItem           *xwidget.NavRailItem
-	characterSelector           *navSelector
+	characterSelector           *xwidget.DropDownButton
 	characterSheetItem          *xwidget.NavDrawerItem
 	characterSkillsItem         *xwidget.NavDrawerItem
 	characterWalletItem         *xwidget.NavDrawerItem
@@ -56,7 +56,7 @@ type DesktopUI struct {
 	corporationIndustryItem     *xwidget.NavDrawerItem
 	corporationNav              *xwidget.NavDrawer
 	corporationRailItem         *xwidget.NavRailItem
-	corporationSelector         *navSelector
+	corporationSelector         *xwidget.DropDownButton
 	corporationSheetItem        *xwidget.NavDrawerItem
 	corporationStructuresItem   *xwidget.NavDrawerItem
 	corporationWalletEnabled    bool
@@ -449,7 +449,7 @@ func NewDesktopUI(params UIParams) *DesktopUI {
 	)
 	u.homeRailItem.Tooltip = "Home"
 
-	u.characterSelector = newNavSelector()
+	u.characterSelector = xwidget.NewDropDownButton()
 	u.characterNav.Header = newTitleRow(u.characterSelector)
 	u.characterRailItem = xwidget.NewNavRailItem(
 		theme.AccountIcon(),
@@ -458,7 +458,7 @@ func NewDesktopUI(params UIParams) *DesktopUI {
 	)
 	u.characterRailItem.Tooltip = "Characters"
 
-	u.corporationSelector = newNavSelector()
+	u.corporationSelector = xwidget.NewDropDownButton()
 	u.corporationNav.Header = newTitleRow(u.corporationSelector)
 	u.corporationRailItem = xwidget.NewNavRailItem(
 		theme.NewThemedResource(icons.StarCircleOutlineSvg),

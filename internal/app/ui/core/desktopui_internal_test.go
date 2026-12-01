@@ -148,7 +148,7 @@ func TestDesktopUI_OnSetCharacter(t *testing.T) {
 	// when
 	u.onSetCharacter(c)
 	// then
-	xassert.Equal(t, c.EveCharacter.Name, u.characterSelector.label.Text)
+	xassert.Equal(t, c.EveCharacter.Name, u.characterSelector.Title)
 }
 
 func TestDesktopUI_OnSetCorporation(t *testing.T) {
@@ -159,7 +159,7 @@ func TestDesktopUI_OnSetCorporation(t *testing.T) {
 	// when
 	u.onSetCorporation(c)
 	// then
-	xassert.Equal(t, c.EveCorporation.Name, u.corporationSelector.label.Text)
+	xassert.Equal(t, c.EveCorporation.Name, u.corporationSelector.Title)
 }
 
 func TestDesktopUI_OnShowCharacter(t *testing.T) {
