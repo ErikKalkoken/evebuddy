@@ -1,4 +1,4 @@
-package core
+package xwidget
 
 import (
 	"testing"
@@ -12,10 +12,10 @@ import (
 	"github.com/ErikKalkoken/evebuddy/internal/xassert"
 )
 
-func TestNavSelector_SetTitle(t *testing.T) {
+func TestDropDownButton_SetTitle(t *testing.T) {
 	test.NewTempApp(t)
 	// given
-	w := newNavSelector()
+	w := NewDropDownButton()
 	// when
 	w.SetTitle("Bruce Wayne")
 	// then
@@ -23,11 +23,37 @@ func TestNavSelector_SetTitle(t *testing.T) {
 	xassert.Equal(t, "Bruce Wayne", w.ToolTip())
 }
 
-func TestNavSelector_SetMenu(t *testing.T) {
+func TestDropDownButton_Refresh(t *testing.T) {
+	test.NewTempApp(t)
+	// given
+	w := NewDropDownButton()
+	w.Title = "Bruce Wayne"
+	// when
+	w.Refresh()
+	// then
+	xassert.Equal(t, "Bruce Wayne", w.label.Text)
+	xassert.Equal(t, "Bruce Wayne", w.ToolTip())
+}
+
+func TestDropDownButton_Render(t *testing.T) {
+	test.NewTempApp(t)
+	// given
+	w := NewDropDownButton()
+	w.SetTitle("Bruce Wayne")
+	w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
+	// when
+	win := test.NewWindow(w)
+	defer win.Close()
+	win.Resize(fyne.NewSize(300, 50))
+	// then
+	assert.Contains(t, test.LaidOutObjects(w), fyne.CanvasObject(w.label))
+}
+
+func TestDropDownButton_SetMenu(t *testing.T) {
 	test.NewTempApp(t)
 	t.Run("should show dropdown icon when there is a menu", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		// when
 		w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
 		// then
@@ -35,7 +61,7 @@ func TestNavSelector_SetMenu(t *testing.T) {
 	})
 	t.Run("should hide dropdown icon when menu is removed", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
 		// when
 		w.SetMenu(nil)
@@ -44,17 +70,17 @@ func TestNavSelector_SetMenu(t *testing.T) {
 	})
 	t.Run("should hide dropdown icon initially", func(t *testing.T) {
 		// when
-		w := newNavSelector()
+		w := NewDropDownButton()
 		// then
 		assert.False(t, w.trailingIcon.Visible())
 	})
 }
 
-func TestNavSelector_Tapped(t *testing.T) {
+func TestDropDownButton_Tapped(t *testing.T) {
 	test.NewTempApp(t)
 	t.Run("should show menu when tapped", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
 		win := test.NewWindow(w)
 		defer win.Close()
@@ -65,7 +91,7 @@ func TestNavSelector_Tapped(t *testing.T) {
 	})
 	t.Run("should not show menu when tapped without items", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		win := test.NewWindow(w)
 		defer win.Close()
 		// when
@@ -75,13 +101,13 @@ func TestNavSelector_Tapped(t *testing.T) {
 	})
 }
 
-func TestNavSelector_Hover(t *testing.T) {
+func TestDropDownButton_Hover(t *testing.T) {
 	test.NewTempApp(t)
 	th := test.Theme()
 	v := fyne.CurrentApp().Settings().ThemeVariant()
 	t.Run("should show hover state when there is a menu", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
 		// when
 		w.MouseIn(&desktop.MouseEvent{})
@@ -91,7 +117,7 @@ func TestNavSelector_Hover(t *testing.T) {
 	})
 	t.Run("should not show hover state when there is no menu", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		// when
 		w.MouseIn(&desktop.MouseEvent{})
 		// then
@@ -100,7 +126,7 @@ func TestNavSelector_Hover(t *testing.T) {
 	})
 	t.Run("should end hover state when mouse leaves", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})
 		w.MouseIn(&desktop.MouseEvent{})
 		// when
@@ -111,7 +137,7 @@ func TestNavSelector_Hover(t *testing.T) {
 	})
 	t.Run("should show hover state when menu is added while hovered", func(t *testing.T) {
 		// given
-		w := newNavSelector()
+		w := NewDropDownButton()
 		w.MouseIn(&desktop.MouseEvent{})
 		// when
 		w.SetMenu([]*fyne.MenuItem{fyne.NewMenuItem("Alpha", nil)})

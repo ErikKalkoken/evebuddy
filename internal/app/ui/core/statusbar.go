@@ -48,13 +48,13 @@ const (
 type statusBar struct {
 	widget.BaseWidget
 
-	characterCount    *StatusBarItem
-	eveClock          *StatusBarItem
-	eveStatus         *StatusBarItem
+	characterCount    *xwidget.TappableIconLabel
+	eveClock          *xwidget.TappableIconLabel
+	eveStatus         *xwidget.TappableIconLabel
 	eveStatusError    string
 	u                 *DesktopUI
 	updateHint        *updateHint
-	updateStatus      *StatusBarItem
+	updateStatus      *xwidget.TappableIconLabel
 	updatingIndicator *xwidget.Activity
 }
 
@@ -68,7 +68,7 @@ func newStatusBar(u *DesktopUI) *statusBar {
 	a.ExtendBaseWidget(a)
 	warningIcon := ttwidget.NewIcon(theme.NewWarningThemedResource(theme.WarningIcon()))
 	warningIcon.Hide()
-	a.characterCount = NewStatusBarItemWithTrailing(
+	a.characterCount = xwidget.NewTappableIconLabelWithTrailing(
 		theme.NewThemedResource(icons.GroupSvg),
 		warningIcon,
 		"?",
@@ -87,7 +87,7 @@ func newStatusBar(u *DesktopUI) *statusBar {
 	}
 
 	spacer := xwidget.NewSpacer(a.updatingIndicator.MinSize())
-	a.updateStatus = NewStatusBarItemWithTrailing(
+	a.updateStatus = xwidget.NewTappableIconLabelWithTrailing(
 		theme.NewThemedResource(icons.UpdateSvg),
 		container.NewStack(spacer, a.updatingIndicator),
 		"?",
@@ -97,13 +97,13 @@ func newStatusBar(u *DesktopUI) *statusBar {
 	)
 	a.updateStatus.SetToolTip("Current update status - click for details")
 
-	a.eveClock = NewStatusBarItem(
+	a.eveClock = xwidget.NewTappableIconLabel(
 		theme.NewThemedResource(icons.AccesstimefilledSvg),
 		"?",
 		a.showClockDialog,
 	)
 	a.eveClock.SetToolTip("Current EVE time - click to enlarge")
-	a.eveStatus = NewStatusBarItem(theme.MediaRecordIcon(), "?", a.showEveStatusDialog)
+	a.eveStatus = xwidget.NewTappableIconLabel(theme.MediaRecordIcon(), "?", a.showEveStatusDialog)
 	a.eveStatus.SetToolTip("EVE server status - click for details")
 	a.updateHint = newUpdateHint(u.IsDeveloperMode(), u.MainWindow())
 	a.updateHint.Hide()
