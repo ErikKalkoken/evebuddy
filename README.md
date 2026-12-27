@@ -2,6 +2,8 @@
 
 <h1><img src="icon.png" width="42" alt="" align="absmiddle"> EVE Buddy</h1>
 
+A multi-platform companion app for [EVE Online](https://www.eveonline.com/) players.<br>Free and open source.<br>Available on Windows, Linux, macOS and Android.
+
 [![GitHub Release](https://img.shields.io/github/v/release/ErikKalkoken/evebuddy)](https://github.com/ErikKalkoken/evebuddy/releases)
 [![build status](https://github.com/ErikKalkoken/evebuddy/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/ErikKalkoken/evebuddy/actions/workflows/ci-cd.yml)
 [![codecov](https://codecov.io/github/ErikKalkoken/evebuddy/graph/badge.svg?token=2wG1bixLjo)](https://codecov.io/github/ErikKalkoken/evebuddy)
@@ -9,9 +11,7 @@
 [![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/tVSCQEVJnJ)
 [![GitHub Downloads](https://img.shields.io/github/downloads/ErikKalkoken/evebuddy/total)](https://tooomm.github.io/github-release-stats/?username=ErikKalkoken&repository=evebuddy)
 
-A multi-platform companion app for [EVE Online](https://www.eveonline.com/) players.<br>Free and open source.<br>Available on Windows, Linux, macOS and Android.
-
-**[Website](https://evebuddy.kalkoken.net/)** · **[Discord](https://discord.gg/tVSCQEVJnJ)**
+**[Download](https://evebuddy.kalkoken.net/download)** · **[Install](https://evebuddy.kalkoken.net/install)** · **[Help](https://evebuddy.kalkoken.net/help)** · **[Discord](https://discord.gg/tVSCQEVJnJ)**
 
 <a href="https://evebuddy.kalkoken.net/images/desktop.webp"><img src="website/static/images/desktop.webp" width="550" alt="EVE Buddy desktop version"></a>
 &nbsp;&nbsp;&nbsp;
